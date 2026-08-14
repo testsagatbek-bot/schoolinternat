@@ -1,0 +1,33 @@
+<header class="site-header scrolled">
+    <div class="container header-inner">
+        <a href="{{ url_for('index') }}" class="brand">
+            <img src="{{ url_for('static', filename='images/school-logo.jpeg') }}" alt="Логотип школы">
+            <div class="brand-copy"><strong>{{ t.school_name_short }}</strong><span>Талдыкорган • Жетісу</span></div>
+        </a>
+        <nav class="desktop-nav" aria-label="Основная навигация">
+            <a href="{{ url_for('index') }}#home">{{ t.nav_home }}</a>
+            <a href="{{ url_for('school_section', section_key='history') }}">{{ t.nav_school_info }}</a>
+            <a href="{{ url_for('index') }}#news">{{ t.nav_news }}</a>
+            <a href="{{ url_for('index') }}#documents">{{ t.nav_documents }}</a>
+            <a href="{{ url_for('index') }}#additional">{{ t.nav_additional }}</a>
+            <a href="{{ url_for('gallery_page') }}">{{ t.nav_gallery }}</a>
+            <a href="{{ url_for('index') }}#contacts">{{ t.nav_contacts }}</a>
+        </nav>
+        <div class="header-actions">
+            <form class="header-search" action="{{ url_for('search') }}" method="get"><input name="q" type="search" placeholder="{{ t.search_placeholder }}" value="{{ query|default('') }}"><button type="submit">⌕</button></form>
+            <a class="admin-site-link" href="{{ url_for('admin_dashboard') if session.get('admin_id') else url_for('admin_login') }}">
+                {{ 'Панель' if session.get('admin_id') else 'Админ' }}
+            </a>
+            <div class="lang">
+                <button class="lang-button" id="langButton" type="button">{% if current_language == 'ru' %}🇷🇺 RU{% elif current_language == 'kk' %}🇰🇿 KZ{% else %}🇬🇧 EN{% endif %}<span>⌄</span></button>
+                <div class="lang-menu" id="langMenu"><a href="{{ url_for('change_language', language='ru') }}">🇷🇺 Русский</a><a href="{{ url_for('change_language', language='kk') }}">🇰🇿 Қазақша</a><a href="{{ url_for('change_language', language='en') }}">🇬🇧 English</a></div>
+            </div>
+            <button class="menu-button" id="menuButton" type="button" aria-label="Меню"><span></span><span></span><span></span></button>
+        </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav">
+        <form class="mobile-search" action="{{ url_for('search') }}" method="get"><input name="q" type="search" placeholder="{{ t.search_placeholder }}"><button type="submit">{{ t.search_button }}</button></form>
+        <a class="mobile-admin-link" href="{{ url_for('admin_dashboard') if session.get('admin_id') else url_for('admin_login') }}">{{ 'Панель управления' if session.get('admin_id') else 'Вход для администрации' }}</a>
+        <a href="{{ url_for('index') }}#home">{{ t.nav_home }}</a><a href="{{ url_for('school_section', section_key='history') }}">{{ t.nav_school_info }}</a><a href="{{ url_for('index') }}#news">{{ t.nav_news }}</a><a href="{{ url_for('index') }}#documents">{{ t.nav_documents }}</a><a href="{{ url_for('index') }}#additional">{{ t.nav_additional }}</a><a href="{{ url_for('gallery_page') }}">{{ t.nav_gallery }}</a><a href="{{ url_for('index') }}#contacts">{{ t.nav_contacts }}</a>
+    </nav>
+</header>

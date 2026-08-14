@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="{{ current_language }}">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>{% if current_language == 'kk' %}{{ item.title_kk }}{% elif current_language == 'en' %}{{ item.title_en }}{% else %}{{ item.title_ru }}{% endif %} — {{ t.school_name_short }}</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body>{% include 'page_header.html' %}<main class="detail-page"><div class="container">
+<a class="back-link" href="{{ url_for('index') }}#school-info">← {{ t.back_to_site }}</a>
+<div class="detail-heading"><span>{{ t.nav_school_info }}</span><h1>{% if current_language == 'kk' %}{{ item.title_kk }}{% elif current_language == 'en' %}{{ item.title_en }}{% else %}{{ item.title_ru }}{% endif %}</h1></div>
+<article class="school-content">{% if current_language == 'kk' %}{{ item.content_kk }}{% elif current_language == 'en' %}{{ item.content_en }}{% else %}{{ item.content_ru }}{% endif %}</article>
+</div></main>{% include 'page_footer.html' %}<script src="{{ url_for('static', filename='js/app.js') }}"></script></body></html>

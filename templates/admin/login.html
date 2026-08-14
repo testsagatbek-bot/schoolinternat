@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вход — Админ-панель</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="login-page">
+<div class="login-card">
+    <div class="login-logo">№1</div>
+    <p class="kicker">Администрация школы</p>
+    <h1>Вход в панель</h1>
+    <p class="muted">Управление новостями и содержимым официального сайта.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="post">
+        <label>Логин</label>
+        <input name="username" autocomplete="username" required>
+
+        <label>Пароль</label>
+        <input type="password" name="password" autocomplete="current-password" required>
+
+        <button class="primary" type="submit">Войти →</button>
+    </form>
+
+    <a class="back" href="{{ url_for('index') }}">← Вернуться на сайт</a>
+</div>
+</body>
+</html>

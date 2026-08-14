@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>{% if item %}Изменить{% else %}Добавить{% endif %} направление</title><link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}"></head>
+<body>
+<header class="admin-header"><div><span class="kicker">Дополнительное образование</span><h1>{% if item %}Изменить направление{% else %}Новое направление{% endif %}</h1></div><a href="{{ url_for('admin_dashboard') }}">← Назад</a></header>
+<main class="admin-main"><form class="panel form-panel" method="post">
+<div class="hint-box">Заполните форму один раз. Название, описание, расписание и место автоматически переведутся на русский, казахский и английский.</div>
+<label>Язык текста</label><select name="source_language">{% for code,name in languages.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select>
+<label>Название кружка / секции</label><input name="title" required value="{{ item.title_ru if item else '' }}" placeholder="Например: Робототехника">
+<label>Описание</label><textarea name="description" rows="6" required placeholder="Что получают ученики на занятиях?">{{ item.description_ru if item else '' }}</textarea>
+<label>Расписание</label><input name="schedule" value="{{ item.schedule_ru if item else '' }}" placeholder="Пн, Ср · 16:00–17:30">
+<label>Место</label><input name="location" value="{{ item.location_ru if item else '' }}" placeholder="Кабинет 203 / спортивный зал">
+<button class="primary" type="submit">{% if item %}Сохранить изменения{% else %}Добавить направление{% endif %}</button>
+</form></main></body></html>

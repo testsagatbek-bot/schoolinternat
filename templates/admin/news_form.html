@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>{% if item %}Изменить{% else %}Новая{% endif %} новость</title><link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}"></head>
+<body>
+<header class="admin-header"><div><span class="kicker">Контент</span><h1>{% if item %}Изменить новость{% else %}Новая новость{% endif %}</h1></div><a href="{{ url_for('admin_dashboard') }}">← Назад</a></header>
+<main class="admin-main"><form class="panel form-panel" method="post" enctype="multipart/form-data">
+<div class="hint-box">Выберите язык, на котором удобно написать новость. После публикации сайт автоматически создаст версии на русском, казахском и английском.</div>
+<label>Язык текста</label><select name="source_language">{% for code,name in languages.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select>
+<label>Заголовок</label><input name="title" required value="{{ item.title_ru if item else '' }}" placeholder="Например: В школе прошёл праздничный концерт">
+<label>Текст новости</label><textarea name="text" rows="8" required placeholder="Напишите текст новости здесь...">{{ item.text_ru if item else '' }}</textarea>
+<label>Фотографии новости</label><input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple><p class="muted">Можно выбрать несколько фото. JPG, PNG, WEBP, до 10 МБ каждое.</p>
+{% if existing_images %}<div class="existing-images"><h3>Фотографии в этой новости</h3><div class="admin-gallery-grid">{% for image in existing_images %}<div class="admin-gallery-item"><img src="{{ url_for('serve_news_image', filename=image.file_name) }}" alt=""><form method="post" action="{{ url_for('delete_news_image', image_id=image.id) }}" onsubmit="return confirm('Удалить фото?')"><button class="danger-link">Удалить</button></form></div>{% endfor %}</div></div>{% endif %}
+<button class="primary" type="submit">{% if item %}Сохранить новость{% else %}Опубликовать новость{% endif %}</button>
+</form></main></body></html>

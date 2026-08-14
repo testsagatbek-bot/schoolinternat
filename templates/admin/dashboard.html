@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Админ-панель — Школа №1</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+<header class="admin-header">
+  <div><span class="kicker">Панель управления</span><h1>Школа №1</h1></div>
+  <div class="header-actions"><a href="{{ url_for('index') }}" target="_blank">Открыть сайт ↗</a><a href="{{ url_for('admin_settings') }}">Главная</a><a href="{{ url_for('admin_menu') }}">Меню</a><a href="{{ url_for('admin_backup') }}">Резервная копия</a><a href="{{ url_for('change_password') }}">Пароль</a><a class="logout" href="{{ url_for('admin_logout') }}">Выйти</a></div>
+</header>
+<main class="admin-main">
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+
+<section class="panel">
+ <div class="panel-head"><div><span class="kicker">Контент</span><h2>Новости</h2><p class="section-note">Пишите на одном языке. Остальные версии создаются автоматически.</p></div><a class="primary small" href="{{ url_for('add_news') }}">+ Новая новость</a></div>
+ {% if news %}<div class="table-wrap"><table><thead><tr><th>Новость</th><th>Фото</th><th>Статус</th><th>Дата</th><th>Действия</th></tr></thead><tbody>
+ {% for item in news %}{% set photos = news_images|selectattr('news_id','equalto',item.id)|list %}<tr>
+ <td><strong>{{ item.title_ru }}</strong><small>{{ item.text_ru[:110] }}{% if item.text_ru|length > 110 %}…{% endif %}</small></td>
+ <td>{{ photos|length }}</td><td><span class="status-badge {{ item.status }}">{{ "Опубликовано" if item.status == "published" else "Черновик" }}</span></td><td>{{ item.created_at[:10] }}</td>
+ <td class="actions"><a href="{{ url_for('edit_news', news_id=item.id) }}">Изменить</a><form method="post" action="{{ url_for('toggle_news', news_id=item.id) }}"><button class="status-link">{{ "В черновик" if item.status == "published" else "Опубликовать" }}</button></form><form method="post" action="{{ url_for('delete_news', news_id=item.id) }}" onsubmit="return confirm('Удалить новость и все её фотографии?')"><button class="danger-link">Удалить</button></form></td>
+ </tr>{% endfor %}
+ </tbody></table></div>{% else %}<div class="empty">Новостей пока нет.</div>{% endif %}
+</section>
+
+<section class="panel">
+ <div class="panel-head"><div><span class="kicker">Файлы школы</span><h2>Документы</h2><p class="section-note">Название вводится один раз и переводится автоматически.</p></div><a class="primary small" href="{{ url_for('add_document') }}">+ Документ</a></div>
+ {% if documents %}<div class="table-wrap"><table><thead><tr><th>Название</th><th>Файл</th><th>Статус</th><th>Дата</th><th>Действия</th></tr></thead><tbody>
+ {% for item in documents %}<tr><td><strong>{{ item.title_ru }}</strong><small>{{ item.title_kk }}</small></td><td><a class="file-link" href="{{ url_for('download_document', filename=item.file_name) }}" target="_blank">Открыть ↗</a></td><td><span class="status-badge {{ item.status }}">{{ "Опубликовано" if item.status == "published" else "Черновик" }}</span></td><td>{{ item.created_at[:10] }}</td><td class="actions"><form method="post" action="{{ url_for('toggle_document', document_id=item.id) }}"><button class="status-link">{{ "В черновик" if item.status == "published" else "Опубликовать" }}</button></form><form method="post" action="{{ url_for('delete_document', document_id=item.id) }}" onsubmit="return confirm('Удалить документ?')"><button class="danger-link">Удалить</button></form></td></tr>{% endfor %}
+ </tbody></table></div>{% else %}<div class="empty">Документов пока нет.</div>{% endif %}
+</section>
+
+<section class="panel">
+ <div class="panel-head"><div><span class="kicker">Кружки и секции</span><h2>Дополнительное образование</h2><p class="section-note">Название, описание, расписание и место можно заполнить один раз.</p></div><a class="primary small" href="{{ url_for('add_additional') }}">+ Добавить направление</a></div>
+ {% if additional %}<div class="table-wrap"><table><thead><tr><th>Направление</th><th>Расписание</th><th>Место</th><th>Действия</th></tr></thead><tbody>
+ {% for item in additional %}<tr><td><strong>{{ item.title_ru }}</strong><small>{{ item.description_ru[:100] }}{% if item.description_ru|length > 100 %}…{% endif %}</small></td><td>{{ item.schedule_ru or '—' }}</td><td>{{ item.location_ru or '—' }}</td><td class="actions"><a href="{{ url_for('edit_additional', item_id=item.id) }}">Изменить</a><form method="post" action="{{ url_for('delete_additional', item_id=item.id) }}" onsubmit="return confirm('Удалить направление?')"><button class="danger-link">Удалить</button></form></td></tr>{% endfor %}
+ </tbody></table></div>{% else %}<div class="empty">Кружков и секций пока нет.</div>{% endif %}
+</section>
+
+<section class="panel">
+ <div class="panel-head"><div><span class="kicker">Фотографии</span><h2>Галерея</h2><p class="section-note">Можно выбрать сразу несколько фотографий. Подпись вводится один раз.</p></div><a class="primary small" href="{{ url_for('add_gallery') }}">+ Добавить фото</a></div>
+ {% if gallery %}<div class="admin-gallery-grid">{% for item in gallery %}<div class="admin-gallery-item"><img src="{{ url_for('serve_gallery_image', filename=item.file_name) }}" alt=""><div class="admin-gallery-caption"><strong>{{ item.title_ru }}</strong><form method="post" action="{{ url_for('delete_gallery', gallery_id=item.id) }}" onsubmit="return confirm('Удалить фотографию?')"><button class="danger-link">Удалить</button></form></div></div>{% endfor %}</div>{% else %}<div class="empty">Галерея пока пустая.</div>{% endif %}
+</section>
+
+
+<section class="panel"><div class="panel-head"><div><span class="kicker">Оповещения</span><h2>Объявления</h2><p class="section-note">Короткие важные сообщения для посетителей.</p></div><a class="primary small" href="{{ url_for('add_announcement') }}">+ Объявление</a></div>{% if announcements %}<div class="table-wrap"><table><thead><tr><th>Заголовок</th><th>Статус</th><th>Дата</th><th>Действия</th></tr></thead><tbody>{% for item in announcements %}<tr><td><strong>{{ item.title_ru }}</strong><small>{{ item.text_ru[:110] }}</small></td><td><span class="status-badge {{ item.status }}">{{ "Опубликовано" if item.status=='published' else "Черновик" }}</span></td><td>{{ item.created_at[:10] }}</td><td class="actions"><form method="post" action="{{ url_for('toggle_announcement', item_id=item.id) }}"><button class="status-link">{{ "В черновик" if item.status=='published' else "Опубликовать" }}</button></form><form method="post" action="{{ url_for('delete_announcement', item_id=item.id) }}"><button class="danger-link">Удалить</button></form></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty">Объявлений пока нет.</div>{% endif %}</section>
+<section class="panel">
+ <div class="panel-head"><div><span class="kicker">Содержание сайта</span><h2>Информация о школе</h2><p class="section-note">История, администрация, достижения, расписание, реквизиты и FAQ. Заполняется на одном языке.</p></div></div>
+ <div class="info-admin-grid">
+ {% for item in school_sections %}<div class="info-admin-card"><span class="kicker">{{ item.section_key }}</span><strong>{{ item.title_ru }}</strong><small>{{ item.content_ru[:110] }}{% if item.content_ru|length > 110 %}…{% endif %}</small><a class="primary small" href="{{ url_for('edit_school_section', section_key=item.section_key) }}">Редактировать</a></div>{% endfor %}
+ </div>
+</section>
+</main>
+</body>
+</html>

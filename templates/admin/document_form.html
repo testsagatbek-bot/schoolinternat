@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Добавить документ</title><link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}"></head>
+<body>
+<header class="admin-header"><div><span class="kicker">Файлы школы</span><h1>Новый документ</h1></div><a href="{{ url_for('admin_dashboard') }}">← Назад</a></header>
+<main class="admin-main"><form class="panel form-panel" method="post" enctype="multipart/form-data">
+<div class="translation-notice"><strong>🌐 Название переведётся автоматически</strong><span>Введите только одно название. На сайте оно будет доступно на русском, казахском и английском.</span></div>
+<div class="language-block"><h3>Язык названия</h3><select name="source_language" class="select-input">{% for code,name in languages.items() %}<option value="{{ code }}" {% if code == 'ru' %}selected{% endif %}>{{ name }}</option>{% endfor %}</select><label>Название документа</label><input name="title" required placeholder="Например: Устав школы"></div>
+<div class="language-block upload-box"><h3>📎 Файл</h3><label>Выберите документ</label><input type="file" name="document" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx" required><p class="muted">PDF, Word, Excel или PowerPoint. Максимальный размер — 20 МБ.</p></div>
+<button class="primary" type="submit">Опубликовать документ</button>
+</form></main></body></html>

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Добавить фотографии</title><link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}"></head>
+<body>
+<header class="admin-header"><div><span class="kicker">Фотогалерея</span><h1>Добавить фотографии</h1></div><a href="{{ url_for('admin_dashboard') }}">← Назад</a></header>
+<main class="admin-main"><form class="panel form-panel" method="post" enctype="multipart/form-data">
+<div class="hint-box">Вы можете выбрать сразу много фотографий одного события. Одна подпись будет применена ко всем выбранным фото и автоматически переведена.</div>
+<label>Язык подписи</label><select name="source_language">{% for code,name in languages.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select>
+<label>Название / подпись</label><input name="title" required placeholder="Например: День открытых дверей">
+<label>Фотографии</label><input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple required><p class="muted">JPG, PNG, WEBP. До 10 МБ на одну фотографию.</p>
+<button class="primary" type="submit">Добавить фотографии</button>
+</form></main></body></html>

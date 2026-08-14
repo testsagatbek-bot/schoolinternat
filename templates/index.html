@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="{{ current_language }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b2a67">
+    <meta name="description" content="{{ t.school_name }}">
+    <title>{{ t.school_name_short }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+    <div class="top-contact-bar">
+        <div class="container top-contact-inner">
+            <span>⌖ {{ t.address_value }}</span>
+            <a href="tel:+77078244598">☎ +7 707 824 45 98</a>
+            <span class="top-contact-spacer"></span>
+            <button class="accessibility-toggle" id="accessibilityToggle" type="button">◉ Версия для слабовидящих</button>
+        </div>
+    </div>
+    <div class="container header-inner">
+        <a href="#home" class="brand">
+            <img src="{{ url_for('static', filename='images/school-logo.jpeg') }}" alt="Логотип школы">
+            <div class="brand-copy">
+                <strong>{{ t.school_name_short }}</strong>
+                <span>Талдыкорган • Жетісу</span>
+            </div>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Основная навигация">
+            <a href="#home">{{ t.nav_home }}</a>
+            <a href="{{ url_for('school_section', section_key='history') }}">{{ t.nav_school_info }}</a>
+            <a href="#director">{{ t.director_label }}</a>
+            <a href="#news">{{ t.nav_news }}</a>
+            <a href="#documents">{{ t.nav_documents }}</a>
+            <a href="#additional">{{ t.nav_additional }}</a>
+            <a href="#gallery">{{ t.nav_gallery }}</a>
+            <a href="#contacts">{{ t.nav_contacts }}</a>
+        </nav>
+
+        <div class="header-actions">
+            <form class="header-search" action="{{ url_for('search') }}" method="get">
+                <input name="q" type="search" placeholder="{{ t.search_placeholder }}" aria-label="{{ t.search_placeholder }}">
+                <button type="submit" aria-label="{{ t.search_button }}">⌕</button>
+            </form>
+            <a class="admin-site-link" href="{{ url_for('admin_dashboard') if session.get('admin_id') else url_for('admin_login') }}">
+                {{ 'Панель' if session.get('admin_id') else 'Админ' }}
+            </a>
+            <div class="lang">
+                <button class="lang-button" id="langButton" type="button">
+                    {% if current_language == "ru" %}🇷🇺 RU{% elif current_language == "kk" %}🇰🇿 KZ{% else %}🇬🇧 EN{% endif %}
+                    <span>⌄</span>
+                </button>
+                <div class="lang-menu" id="langMenu">
+                    <a href="{{ url_for('change_language', language='ru') }}">🇷🇺 Русский</a>
+                    <a href="{{ url_for('change_language', language='kk') }}">🇰🇿 Қазақша</a>
+                    <a href="{{ url_for('change_language', language='en') }}">🇬🇧 English</a>
+                </div>
+            </div>
+
+            <button class="menu-button" id="menuButton" type="button" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav">
+        <form class="mobile-search" action="{{ url_for('search') }}" method="get"><input name="q" type="search" placeholder="{{ t.search_placeholder }}"><button type="submit">{{ t.search_button }}</button></form>
+        <a class="mobile-admin-link" href="{{ url_for('admin_dashboard') if session.get('admin_id') else url_for('admin_login') }}">{{ 'Панель управления' if session.get('admin_id') else 'Вход для администрации' }}</a>
+        <a href="#home">{{ t.nav_home }}</a>
+        <a href="{{ url_for('school_section', section_key='history') }}">{{ t.nav_school_info }}</a>
+        <a href="#news">{{ t.nav_news }}</a>
+        <a href="#documents">{{ t.nav_documents }}</a>
+        <a href="#additional">{{ t.nav_additional }}</a>
+        <a href="#gallery">{{ t.nav_gallery }}</a>
+        <a href="#contacts">{{ t.nav_contacts }}</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero" id="home">
+        <div class="hero-glow glow-one"></div>
+        <div class="hero-glow glow-two"></div>
+
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    {{ t.hero_label }}
+                </div>
+
+                <h1>{{ settings.get('hero_title_'+current_language, t.hero_title) }}</h1>
+                <p>{{ settings.get('hero_text_'+current_language, t.hero_text) }}</p>
+
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#school-info">{{ t.hero_about }} <span>→</span></a>
+                    <a class="button button-ghost" href="#contacts">{{ t.hero_contacts }}</a>
+                </div>
+
+                <div class="hero-meta">
+                    <div><strong>№1</strong><span>Мектеп</span></div>
+                    <div><strong>Жетісу</strong><span>облысы</span></div>
+                    <div><strong>Taldykorgan</strong><span>Қазақстан</span></div>
+                </div>
+            </div>
+
+            <div class="hero-visual school-logo-hero-visual">
+                <div class="visual-orbit orbit-one"></div>
+                <div class="visual-orbit orbit-two"></div>
+                <div class="school-logo-hero-card">
+                    <div class="school-logo-hero-ring">
+                        <img src="{{ url_for('static', filename='images/school-logo.jpeg') }}" alt="Логотип школы">
+                    </div>
+                    <span>Официальный сайт школы</span>
+                    <strong>КГУ Областная специальная<br>школа-интернат №1<br>города Талдыкорган</strong>
+                    <small>Область Жетысу · Талдыкорган</small>
+                </div>
+                <div class="floating-card floating-bottom">
+                    <span class="float-icon">✓</span>
+                    <div><strong>Официальная информация</strong><small>Новости, документы и школьная жизнь</small></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="notice">
+        <div class="container notice-inner">
+            <div class="notice-icon">!</div>
+            <div>
+                <span>{{ t.important }}</span>
+                <p>{{ t.important_text }}</p>
+            </div>
+            <a href="#news">→</a>
+        </div>
+    </section>
+
+    <section class="section director-section" id="director">
+        <div class="container">
+            <div class="section-topline director-heading">
+                <div>
+                    <span>{{ t.director_label }}</span>
+                    <h2>{{ t.director_role }}</h2>
+                </div>
+                <div class="director-heading-mark">01</div>
+            </div>
+
+            <div class="director-profile">
+                <div class="director-photo-card">
+                    <img src="{{ url_for('static', filename='images/director.jpg') }}" alt="{{ t.director_name }}">
+                    <div class="director-photo-badge"><span>✦</span><div><strong>Лидерство</strong><small>Ответственность · Профессионализм</small></div></div>
+                </div>
+                <div class="director-content">
+                    <span class="director-role">{{ t.director_role }}</span>
+                    <h3>{{ t.director_name }}</h3>
+                    <div class="gold-line"></div>
+                    <p class="director-lead">{{ t.director_description }}</p>
+                    <div class="director-points">
+                        <div><span>01</span><div><strong>Развитие школы</strong><p>Создание комфортной безопасной и развивающей среды для детей с особыми образовательными потребностями</p></div></div>
+                        <div><span>02</span><div><strong>Поддержка учеников</strong><p>Внимание к индивидуальным потребностям, способностям и возможностям каждого ребёнка.</p></div></div>
+                        <div><span>03</span><div><strong>Сотрудничество</strong><p>Открытое взаимодействие с педагогами, родителями и школьным сообществом.</p></div></div>
+                    </div>
+                    <blockquote>«Наша школа — место, где знания помогают каждому ребёнку раскрыть свои возможности и уверенно двигаться вперёд.»</blockquote>
+                </div>
+                <aside class="director-status">
+                    <span class="status-kicker">STATUS</span>
+                    <h4>{{ t.director_label }}</h4>
+                    <div class="status-item"><span>✓</span><p>Руководство образовательной организацией</p></div>
+                    <div class="status-item"><span>✓</span><p>Организация учебно-воспитательного процесса</p></div>
+                    <div class="status-item"><span>✓</span><p>Развитие комфортной школьной среды</p></div>
+                    <div class="status-item"><span>✓</span><p>Взаимодействие с педагогами, учениками и родителями</p></div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    {% if announcements %}<section class="section announcement-section"><div class="container"><div class="section-heading compact"><span>{{ t.important }}</span><h2>Объявления</h2></div><div class="news-grid">{% for item in announcements %}<article class="news-card"><div class="news-date">{{ item.created_at[:10] }}</div><h3>{% if current_language=='kk' %}{{ item.title_kk }}{% elif current_language=='en' %}{{ item.title_en }}{% else %}{{ item.title_ru }}{% endif %}</h3><p>{% if current_language=='kk' %}{{ item.text_kk }}{% elif current_language=='en' %}{{ item.text_en }}{% else %}{{ item.text_ru }}{% endif %}</p></article>{% endfor %}</div></div></section>{% endif %}
+
+    <section class="section soft-section" id="news">
+        <div class="container">
+            <div class="section-topline">
+                <div>
+                    <span>{{ t.news_label }}</span>
+                    <h2>{{ t.news_title }}</h2>
+                </div>
+                <a href="#contacts" class="text-link">→</a>
+            </div>
+
+            {% if news %}
+            <div class="news-grid">
+                {% for item in news %}
+                <article class="news-card">
+                    {% set photos = news_images.get(item.id, []) %}
+                    {% if photos %}
+                    <div class="news-photo-grid {% if photos|length == 1 %}single{% endif %}">
+                        {% for photo in photos[:3] %}
+                        <img src="{{ url_for('serve_news_image', filename=photo.file_name) }}" alt="">
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    <div class="news-date">NEWS · {{ item.created_at[:10] }}</div>
+                    <h3>
+                        {% if current_language == "kk" %}{{ item.title_kk }}
+                        {% elif current_language == "en" %}{{ item.title_en }}
+                        {% else %}{{ item.title_ru }}{% endif %}
+                    </h3>
+                    <p>
+                        {% if current_language == "kk" %}{{ item.text_kk }}
+                        {% elif current_language == "en" %}{{ item.text_en }}
+                        {% else %}{{ item.text_ru }}{% endif %}
+                    </p>
+                    {% if photos|length > 3 %}<span class="news-photo-count">+{{ photos|length - 3 }} фото</span>{% endif %}
+                    <a class="text-link news-more" href="{{ url_for('news_detail', news_id=item.id) }}">{{ t.read_more }} →</a>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="news-placeholder">
+                <div class="news-placeholder-icon">✦</div>
+                <h3>{{ t.news_empty }}</h3>
+                <p>{{ t.important_text }}</p>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="section additional-section" id="additional">
+        <div class="container">
+            <div class="section-heading compact">
+                <span>{{ t.nav_additional }}</span>
+                <h2>{{ t.additional_title }}</h2>
+                <p>{{ t.additional_text }}</p>
+            </div>
+            {% if additional %}
+            <div class="feature-grid">
+                {% for item in additional %}
+                <article class="feature-card additional-card">
+                    <div class="feature-number">{{ "%02d"|format(loop.index) }}</div>
+                    <div class="feature-icon">✦</div>
+                    <h3>{% if current_language == "kk" %}{{ item.title_kk }}{% elif current_language == "en" %}{{ item.title_en }}{% else %}{{ item.title_ru }}{% endif %}</h3>
+                    <p>{% if current_language == "kk" %}{{ item.description_kk }}{% elif current_language == "en" %}{{ item.description_en }}{% else %}{{ item.description_ru }}{% endif %}</p>
+                    {% set schedule = item.schedule_kk if current_language == "kk" else item.schedule_en if current_language == "en" else item.schedule_ru %}
+                    {% set location = item.location_kk if current_language == "kk" else item.location_en if current_language == "en" else item.location_ru %}
+                    {% if schedule %}<div class="additional-meta">🕒 {{ schedule }}</div>{% endif %}
+                    {% if location %}<div class="additional-meta">⌖ {{ location }}</div>{% endif %}
+                    <a class="text-link" href="{{ url_for('additional_detail', item_id=item.id) }}">{{ t.read_more }} →</a>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="documents-empty">{{ t.additional_empty }}</div>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="section soft-section" id="documents">
+        <div class="container">
+            <div class="section-heading compact">
+                <span>{{ t.nav_documents }}</span>
+                <h2>{{ t.documents_title }}</h2>
+                <p>{{ t.documents_text }}</p>
+            </div>
+            {% if documents %}
+            <div class="documents-grid">
+                {% for item in documents %}
+                <a class="document-card" href="{{ url_for('document_detail', document_id=item.id) }}">
+                    <div class="document-icon">PDF</div>
+                    <div class="document-info">
+                        <h3>
+                        {% if current_language == "kk" %}{{ item.title_kk }}
+                        {% elif current_language == "en" %}{{ item.title_en }}
+                        {% else %}{{ item.title_ru }}{% endif %}
+                        </h3>
+                        <span>{{ item.created_at[:10] }} · {{ t.document_open if t.document_open is defined else 'Открыть документ' }} ↗</span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="documents-empty">{{ t.documents_empty if t.documents_empty is defined else 'Официальные документы пока не опубликованы.' }}</div>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="section" id="gallery">
+        <div class="container">
+            <div class="section-heading compact">
+                <span>{{ t.nav_gallery }}</span>
+                <h2>{{ t.gallery_title }}</h2>
+                <p>{{ t.gallery_text }}</p>
+            </div>
+            {% if gallery %}
+            <div class="gallery-grid">
+                {% for item in gallery %}
+                <figure class="gallery-card" data-lightbox="{{ url_for('serve_gallery_image', filename=item.file_name) }}" data-caption="{% if current_language == 'kk' %}{{ item.title_kk }}{% elif current_language == 'en' %}{{ item.title_en }}{% else %}{{ item.title_ru }}{% endif %}">
+                    <img src="{{ url_for('serve_gallery_image', filename=item.file_name) }}" alt="">
+                    <figcaption>{% if current_language == "kk" %}{{ item.title_kk }}{% elif current_language == "en" %}{{ item.title_en }}{% else %}{{ item.title_ru }}{% endif %}</figcaption>
+                </figure>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="documents-empty">{{ t.gallery_empty }}</div>
+            {% endif %}
+            {% if gallery %}<div class="section-actions"><a class="button button-ghost" href="{{ url_for('gallery_page') }}">{{ t.view_all }} →</a></div>{% endif %}
+        </div>
+    </section>
+
+    <section class="section soft-section" id="school-info">
+        <div class="container">
+            <div class="section-heading compact"><span>{{ t.nav_school_info }}</span><h2>{{ t.school_info_title }}</h2><p>{{ t.school_info_text }}</p></div>
+            <div class="school-info-grid">
+            {% for key in ["history","administration","achievements","schedule","requisites","faq"] %}
+                {% set item = school_sections.get(key) %}
+                {% if item %}
+                <a class="school-info-card" href="{{ url_for('school_section', section_key=key) }}">
+                    <span class="school-info-number">{{ '%02d'|format(loop.index) }}</span>
+                    <h3>{% if current_language == 'kk' %}{{ item.title_kk }}{% elif current_language == 'en' %}{{ item.title_en }}{% else %}{{ item.title_ru }}{% endif %}</h3>
+                    <p>{% if current_language == 'kk' %}{{ item.content_kk[:130] }}{% elif current_language == 'en' %}{{ item.content_en[:130] }}{% else %}{{ item.content_ru[:130] }}{% endif %}{% if (item.content_ru|length) > 130 %}…{% endif %}</p>
+                    <span class="text-link">{{ t.read_more }} →</span>
+                </a>
+                {% endif %}
+            {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="contacts-section" id="contacts">
+        <div class="container contacts-grid">
+            <div>
+                <span class="section-kicker">{{ t.nav_contacts }}</span>
+                <h2>{{ t.contacts_title }}</h2>
+                <p>{{ t.footer_text }}</p>
+            </div>
+            <div class="contact-list">
+                <div class="contact-item"><span>⌖</span><div><small>{{ t.address }}</small><strong>{{ t.address_value }}</strong></div></div>
+                <div class="contact-item"><span>◔</span><div><small>{{ t.phone }}</small><strong>{{ t.phone_value }}</strong></div></div>
+                <div class="contact-item"><span>✉</span><div><small>{{ t.email }}</small><strong>{{ t.email_value }}</strong></div></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-brand">
+            <img src="{{ url_for('static', filename='images/school-logo.jpeg') }}" alt="">
+            <div><strong>{{ t.school_name_short }}</strong><span>{{ t.footer_text }}</span></div>
+        </div>
+        <div class="footer-links">
+            <a href="{{ url_for('school_section', section_key='history') }}">{{ t.nav_school_info }}</a>
+            <a href="#news">{{ t.nav_news }}</a>
+            <a href="#documents">{{ t.nav_documents }}</a>
+            <a href="#additional">{{ t.nav_additional }}</a>
+            <a href="#gallery">{{ t.nav_gallery }}</a>
+            <a href="#contacts">{{ t.nav_contacts }}</a>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <span>© 2026 {{ t.school_name_short }}</span>
+        <span>{{ t.rights }}</span>
+    </div>
+</footer>
+
+<div class="lightbox" id="lightbox"><button class="lightbox-close" type="button">×</button><button class="lightbox-prev" type="button">‹</button><img src="" alt=""><button class="lightbox-next" type="button">›</button><div class="lightbox-caption"></div></div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
